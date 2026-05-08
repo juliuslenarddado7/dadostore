@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hustlin Store Final Project</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 100px 50px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+        }
+
+
+        .container {
+            display: flex;
+            justify-content: space-evenly;
+            text-align: center;
+        }
+
+        .item-card {
+            flex: 1;
+            padding: 20px;
+        }
+
+
+        button {
+            background-color: #ede4d9;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #444;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background-color: #dfd3c3;
+        }
+
+        .text-green {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .text-red {
+            color: #d32f2f;
+            font-weight: bold;
+        }
+
+
+        .cart-status {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #2e7d32;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-status p {
+            margin: 5px 0;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .clear-link {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #d32f2f;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="product-container">
+    </div>
+
+    <div class="cart-status">
+        <p>Items in Cart: <span id="count">0</span></p>
+        <p>Total Price: <span style="color: #2e7d32;">PHP <span id="total-price">0</span></span></p>
+        <span class="clear-link" onclick="resetCart()">Clear Cart</span>
+    </div>
+
+    <script>
+        const myProducts = [
+            { id: 1, name: "Hat", price: 350, status: "Available" },
+            { id: 2, name: "Nike Socks", price: 500, status: "Available" },
+            { id: 3, name: "Nike Bag ", price: 1500, status: "Available" }
+        ];
+
+        let cartCount = 0;
+        let totalAmount = 0;
+
+        function loadProducts() {
+            const display = document.getElementById('product-container');
+            display.innerHTML = "";
+
+            myProducts.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+
+                const statusColor = item.status === "Available" ? "text-green" : "text-red";
+
+                card.innerHTML = `
+                    <p><strong>${item.name}</strong></p>
+                    <p>PHP ${item.price}</p>
+                    <p class="${statusColor}">${item.status}</p>
+                    <button onclick="addToCart(${item.price})">Add to Cart</button>
+                `;
+                display.appendChild(card);
+            });
+        }
+
+
+        function addToCart(itemPrice) {
+
+            cartCount++;
+
+
+            totalAmount += itemPrice;
+
+
+            updateDisplay();
+        }
+
+        function resetCart() {
+            cartCount = 0;
+            totalAmount = 0;
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            document.getElementById('count').innerText = cartCount;
+            document.getElementById('total-price').innerText = totalAmount.toLocaleString();
+
+        }
+
+
+        loadProducts();
+    </script>
+</body>
+
+</html>
